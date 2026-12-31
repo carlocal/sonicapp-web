@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Sonika</title>
+  <defs>
+    <radialGradient id="disc" cx="50%" cy="44%" r="56%">
+      <stop offset="0" stop-color="#2a221c"/>
+      <stop offset=".55" stop-color="#15110e"/>
+      <stop offset="1" stop-color="#070605"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset=".16" stop-color="#f0a030" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#f0a030" stop-opacity=".26"/>
+      <stop offset=".42" stop-color="#f0a030" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#f1e6cf" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#f1e6cf" stop-opacity=".13"/>
+      <stop offset=".86" stop-color="#f1e6cf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8442e"/>
+      <stop offset="1" stop-color="#f0a030"/>
+    </linearGradient>
+    <clipPath id="front"><rect x="0" y="256" width="512" height="256"/></clipPath>
+  </defs>
+  <!-- orbita: metà dietro il disco -->
+  <g transform="rotate(-24 256 256)">
+    <ellipse cx="256" cy="256" rx="246" ry="74" fill="none" stroke="#f0a030" stroke-opacity=".55" stroke-width="7"/>
+  </g>
+  <circle cx="256" cy="256" r="200" fill="url(#disc)"/>
+  <g fill="none" stroke="#f1e6cf" stroke-opacity=".1" stroke-width="2">
+    <circle cx="256" cy="256" r="185"/>
+    <circle cx="256" cy="256" r="170"/>
+    <circle cx="256" cy="256" r="156"/>
+    <circle cx="256" cy="256" r="143"/>
+    <circle cx="256" cy="256" r="131"/>
+    <circle cx="256" cy="256" r="120"/>
+    <circle cx="256" cy="256" r="109"/>
+  </g>
+  <circle cx="256" cy="256" r="197" fill="url(#sheen)"/>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#f0a030" stroke-opacity=".45" stroke-width="3"/>
+  <circle cx="256" cy="256" r="92" fill="url(#label)"/>
+  <circle cx="256" cy="256" r="92" fill="none" stroke="#1a0d08" stroke-opacity=".35" stroke-width="3"/>
+  <!-- Chiave di violino (tratto unico) -->
+  <g transform="translate(256 256) scale(1.64) translate(-21 -46)" fill="none" stroke="#fbf1dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 60C20 61 17 55 21 51C26 46 36 49 36 58C36 67 27 72 19 70C9 67 5 56 11 46C17 37 28 31 30 20C31.5 11 28 3 23.5 4C18.5 5 16.5 13 18 24L23.5 78C24.5 85 18 88 13 85"/>
+    <circle cx="13.4" cy="81" r="4" fill="#fbf1dc" stroke="none"/>
+  </g>
+  <!-- orbita: metà davanti al disco, con il satellite -->
+  <g transform="rotate(-24 256 256)" clip-path="url(#front)">
+    <ellipse cx="256" cy="256" rx="246" ry="74" fill="none" stroke="#f0a030" stroke-width="7"/>
+    <circle cx="471" cy="291" r="15" fill="#fbf1dc"/>
+    <circle cx="471" cy="291" r="7" fill="#e8442e"/>
+  </g>
+</svg>

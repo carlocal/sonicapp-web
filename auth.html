@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Sonika · Sign-in</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #14110f; color: #f1e6cf; font: 600 16px/1.45 system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  h1 { color: #f0a030; font-size: 26px; margin: 0 0 12px; letter-spacing: .04em; }
+  a.btn { display: inline-block; margin-top: 18px; padding: 14px 22px; border-radius: 6px; background: #f0a030; color: #1a0d08; text-decoration: none; font-weight: 800; }
+  p { color: #c9b99a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sonika</h1>
+  <p id="msg">…</p>
+  <a class="btn" id="back" href="./" hidden>Open Sonika</a>
+</main>
+<script>
+  // Ritorno dalla pagina di accesso di Google (vedi js/core/account.js).
+  // Lo "state" dice da dove era partito l'accesso: web (questa stessa app nel browser),
+  // android (app Android: si riapre con sonika://auth) o ios (finestra di sistema dell'app iPhone).
+  (function () {
+    var it = (navigator.language || "").toLowerCase().indexOf("it") === 0;
+    var msg = document.getElementById("msg");
+    var back = document.getElementById("back");
+    var p = new URLSearchParams(location.hash.replace(/^#/, ""));
+    var state = p.get("state") || "";
+    var token = p.get("access_token");
+    var error = p.get("error");
+    var query = new URLSearchParams();
+    if (token) query.set("access_token", token);
+    if (error) query.set("error", error);
+    query.set("state", state);
+    // Il token non resta nella cronologia del browser.
+    history.replaceState(null, "", location.pathname);
+    if (state.indexOf("web:") === 0) {
+      try {
+        localStorage.setItem("sonika:auth-result", JSON.stringify(token ? { access_token: token, state: state } : { error: error || "failed", state: state }));
+      } catch (e) {}
+      location.replace("./#/settings");
+      return;
+    }
+    var target = state.indexOf("android:") === 0
+      ? "intent://auth?" + query.toString() + "#Intent;scheme=sonika;package=app.sonicapp;end"
+      : "sonika://auth?" + query.toString();
+    msg.textContent = token
+      ? (it ? "Accesso riuscito. Torna all'app Sonika." : "Signed in. Go back to the Sonika app.")
+      : (it ? "Accesso non riuscito." : "Sign-in didn't work.");
+    back.textContent = it ? "Apri Sonika" : "Open Sonika";
+    back.href = target;
+    back.hidden = false;
+    location.href = target;
+  })();
+</script>
+</body>
+</html>

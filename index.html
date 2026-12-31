@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Il lettore YouTube vuole un "Referer" valido (altrimenti errore 153). -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#14110f">
+<meta name="color-scheme" content="dark">
+<title>Sonika</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- iPhone: "Aggiungi alla schermata Home" apre Sonika a tutto schermo, con la sua icona. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sonika">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&family=Share+Tech+Mono&family=Unbounded:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css?v=1b6000b">
+<script>
+  // Canale con l'app Android: il guscio manda una MessagePort solo a questa pagina (origine
+  // controllata da Android). Va catturata subito, prima che i moduli siano caricati.
+  window.addEventListener("message", function (e) {
+    if (e.source === null && e.data === "sonic-port" && e.ports && e.ports[0]) {
+      window.__sonicPort = e.ports[0];
+      window.dispatchEvent(new Event("sonicport"));
+    }
+  });
+  window.SONIC_BUILD = "1b6000b";
+</script>
+</head>
+<body>
+<div id="boot" class="boot"><img src="img/logo.svg" alt="" width="110" height="110"><div class="boot-name">Sonika</div><div class="boot-sub">СОНИКА</div></div>
+
+<div id="shell" class="shell" hidden>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="#/"><img src="img/logo.svg" alt="" width="40" height="40"><span>Sonika<small>СОНИКА</small></span></a>
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-section-title" data-i18n="Your library">Your library</div>
+    <div class="side-lib" id="side-lib"></div>
+  </aside>
+  <main id="main" class="main">
+    <header id="topbar" class="topbar">
+      <button class="icon-btn" id="btn-back" aria-label="Back" data-i18n-aria="Back"></button>
+      <div class="topbar-title" id="topbar-title"></div>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" data-i18n-aria="Settings"></button>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div id="mini" class="mini" hidden></div>
+<nav id="tabbar" class="tabbar" hidden></nav>
+<section id="np" class="np" aria-hidden="true"></section>
+
+<!-- Il lettore YouTube: dietro l'app in modalità audio, sopra il riquadro video in modalità video. -->
+<div id="yt-host" class="yt-host"><div id="yt-player"></div></div>
+
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Codice versionato: a ogni pubblicazione i moduli stanno in js-<build>/, così telefono e
+  // browser non mescolano file vecchi (in cache ~10 minuti) con quelli nuovi.
+  (function () {
+    var b = window.SONIC_BUILD;
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = (b.indexOf("__") === 0 ? "js" : "js-" + b) + "/main.js";
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
